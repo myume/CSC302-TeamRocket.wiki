@@ -1,7 +1,5 @@
 Welcome to the CSC302-TeamRocket wiki!
 
-# CSC302-TeamRocket
-
 ## Documentation
 
 Documentation can be found in our [Github Wiki](https://github.com/menghaoyu2002/CSC302-TeamRocket/wiki)
