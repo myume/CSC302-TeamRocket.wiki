@@ -44,7 +44,7 @@ Futhermore, when docker is installed, elevated permissions are required to run a
 This script installs docker and all our dependencies.
 
 ```bash
-su -c '. ./scripts/install.sh'
+su -c './scripts/install.sh'
 ```
 
 ### **Building the Application**
@@ -52,7 +52,7 @@ su -c '. ./scripts/install.sh'
 This script builds our docker container.
 
 ```bash
-su -c '. ./scripts/build.sh'
+su -c 'docker compose build'
 ```
 
 ### **Running the Application**
@@ -60,7 +60,7 @@ su -c '. ./scripts/build.sh'
 This script runs our docker container, i.e. the application.
 
 ```bash
-su -c '. ./scripts/run.sh'
+su -c 'docker compose up'
 ```
 
 ### **Running Tests**
@@ -68,5 +68,5 @@ su -c '. ./scripts/run.sh'
 This script runs all our tests.
 
 ```bash
-su -c '. ./scripts/test.sh'
+su -c './scripts/test.sh'
 ```
