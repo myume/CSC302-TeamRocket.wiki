@@ -27,7 +27,7 @@ We considered make/cmake to run the build, test, and run application commands, b
 However, what if the host's machine doesn't have bash on it? This is highly unlikely since most modern linuxs have bash as the default shell. But just to be safe, we *strictly* used shell scripting. Since bash is a superset of shell, all shell scripts will run on bash. This makes our build scripts highly compatible with many linux machines. What if the host's machine doesn't have shell on it? Well, this is a situation that is even less likely than the host's computer not having bash. This situation seems so unlikely that it didn't seem like something we needed to manage since the host's machine could be assumed to be running a modern linux. 
 
 
-#### WSGI - Web Server Gateway Interface
+## WSGI - Web Server Gateway Interface
 As per the flask framework's advice, we will not use the built-in WSGI bundled with flask when deploying the application to a "production" environment. According to [this](https://stackoverflow.com/questions/12269537/is-the-server-bundled-with-flask-safe-to-use-in-production) stack overflow post, it seems that the built-in WSGI server has three major flaws.
 
 1. it can only handle on request at a time.
