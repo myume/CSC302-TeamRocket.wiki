@@ -25,3 +25,15 @@ Our team will use Docker as our choice of container. Our team only has experienc
 We considered make/cmake to run the build, test, and run application commands, but after more consideration, it seemed to be another dependency we would have to potentially manage/install for the user. Instead we will use bash scripts. Although bash scripts don't track dependencies, it is okay since we are using Python which doesn't need to compile anything with make, so dependency management is not necessary. Although bash scripts may build an identical docker image at times, wasting resources, but this is a tradeoff we are willing to make since this does not break anything. Furthermore, Docker does cache builds. This may be something that needs to be addressed in the future if it is a big enough problem. But it is always easy to convert back to make files when we already have bash scripts.
 
 However, what if the host's machine doesn't have bash on it? This is highly unlikely since most modern linuxs have bash as the default shell. But just to be safe, we *strictly* used shell scripting. Since bash is a superset of shell, all shell scripts will run on bash. This makes our build scripts highly compatible with many linux machines. What if the host's machine doesn't have shell on it? Well, this is a situation that is even less likely than the host's computer not having bash. This situation seems so unlikely that it didn't seem like something we needed to manage since the host's machine could be assumed to be running a modern linux. 
+
+
+#### WSGI - Web Server Gateway Interface
+As per the flask framework's advice, we will not use the built-in WSGI bundled with flask when deploying the application to a "production" environment. According to [this](https://stackoverflow.com/questions/12269537/is-the-server-bundled-with-flask-safe-to-use-in-production) stack overflow post, it seems that the built-in WSGI server has three major flaws.
+
+1. it can only handle on request at a time.
+2. it has security issues, more specifically it allows shell injection attacks.
+3. it doesn't scale well.
+
+The first and second flaws are too much of an issue for us right now, but may be an issue in the future, when the application is deployed and can be accessed by multiple users at a time. The second issue is something that we cannot accept since it may cause our application to crash. Although we are not storing any data that should never be leaked, the possibility of shell injection in our application may cause all sorts of problems, and may even cause our application to return wrong data if the attacker can alter the csv file. For these reasons, we chose to use a production ready WSGI, gunicorn.
+
+Other WSGIs were considered however, gunicorn seemed like the superior choice since it was easy to set up with our existing environment, it had very good documentation, and we did not need any of the advanced features other WSGIs may offer at the moment. 
