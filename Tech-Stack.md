@@ -45,7 +45,7 @@ We chose to set up Gunicorn with a single worker and thread. Why? Because we do 
 
 What is Nginx? [See Here](https://www.nginx.com/resources/glossary/nginx/). tldr; It is basically software that serves as a webserver, reverse proxy, load balancer, cache and mail server. It makes our application faster and more scalable when deployed.
 
-What would we be using nginx for? The only reason we would use nginx at the moment is as a reverse proxy. This would allow our frontend and backend to be treated as if they were on the same domain. This allows the frontend to just send requests to it's own link for data from the backend.
+What would we be using nginx for? The only reason we would use nginx at the moment is as a reverse proxy. This would allow our frontend and backend to be treated as if they were on the same domain. This allows the frontend to just send requests to it's own domain for data from the backend.
 
 Nginx has very good compatibility with docker and docker compose, and seems easy to set up with our current codebase.
 
