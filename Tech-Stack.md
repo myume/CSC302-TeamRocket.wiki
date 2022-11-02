@@ -38,4 +38,20 @@ The first and second flaws are too much of an issue for us right now, but may be
 
 Other WSGIs were considered however, gunicorn seemed like the superior choice since it was easy to set up with our existing environment, it had very good documentation, and we did not need any of the advanced features other WSGIs may offer at the moment. 
 
-## Nginx, the reverse proxy
+Gunicorn also has the option of having multiple workers and threads, which allow for multiple requests to be processed at a time, faster, and in parallel.
+We chose to set up Gunicorn with a single worker and thread. Why? Because we do not need the extra workers and threads, these are just extra load on the server. Our backend is fast enough at the moment, each request is small and quick. What this means is that requests will hardly block other requests (no benchmarks yet so you'll have to trust me on this). Since it is expected that a single client will be using our application at any given time (since we are not deploying it) then one worker and thread is more than enough to give the user a fast and seamless experience with our application. This number can also be easily adjusted and experimented with in the future if performance issues are severe, we will not prematurely optimize, it's just not worth the effort yet for a simple project like this.
+
+## Nginx
+
+What is Nginx? [See Here](https://www.nginx.com/resources/glossary/nginx/). tldr; It is basically software that serves as a webserver, reverse proxy, load balancer, cache and mail server. It makes our application faster and more scalable when deployed.
+
+What would we be using nginx for? The only reason we would use nginx at the moment is as a reverse proxy. This would allow our frontend and backend to be treated as if they were on the same domain. This allows the frontend to just send requests to it's own link for data from the backend.
+
+Nginx has very good compatibility with docker and docker compose, and seems easy to set up with our current codebase.
+
+*However,* We do not need any of the other features that this software provides at the moment. 
+
+1. At the moment, there are no plans of deploying our application. This seems out of the scope of the project, and will add a lot of complexity onto the existing project. Since we are not planning on deploying the application, then there is no need for load balancing at all, and even if we were deploying our application, load balancing is a lot of unnecessary complexity that we do not need to worry about for the project.
+2. Speed is not a concern *yet*. Seriously, it's not. If speed was the primary concern of our project, then python would not have been the language chosen to write the whole backend in. If speed was a concern, then we would not be configuring our WSGI (webserver) to use only a single thread and worker.
+
+Another argument for using nginx could be that it provides logging for the application. This would allow for a single source of truth for all logs, which is great for us since our backend and frontend are separated, and thus their logs are as well. However, docker does a pretty good job logging errors in a single place (the terminal) and that is good enough for us now.
