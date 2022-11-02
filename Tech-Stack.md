@@ -28,7 +28,7 @@ However, what if the host's machine doesn't have bash on it? This is highly unli
 
 
 ## WSGI - Web Server Gateway Interface
-As per the flask framework's advice, we will not use the built-in WSGI bundled with flask when deploying the application to a "production" environment. According to [this](https://stackoverflow.com/questions/12269537/is-the-server-bundled-with-flask-safe-to-use-in-production) stack overflow post, it seems that the built-in WSGI server has three major flaws.
+As per the flask library's advice, we will not use the built-in WSGI bundled with flask when deploying the application to a "production" environment. According to [this](https://stackoverflow.com/questions/12269537/is-the-server-bundled-with-flask-safe-to-use-in-production) stack overflow post, it seems that the built-in WSGI server has three major flaws.
 
 1. it can only handle one request at a time.
 2. it has security issues, more specifically it allows shell injection attacks.
