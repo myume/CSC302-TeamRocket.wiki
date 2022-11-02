@@ -34,7 +34,7 @@ As per the flask library's advice, we will not use the built-in WSGI bundled wit
 2. it has security issues, more specifically it allows shell injection attacks.
 3. it doesn't scale well.
 
-The first and second flaws are not too much of an issue for us right now since we don't plan on deploying the application, but may be an issue in the future, when the application is deployed and can be accessed by multiple users at a time. The second issue is something that we cannot accept since it may cause our application to crash. Although we are not storing any data that should never be leaked, the possibility of shell injection in our application may cause all sorts of problems, and may even cause our application to return wrong data if the attacker can alter the csv file. For these reasons, we chose to use a production ready WSGI, gunicorn.
+The first and third flaws are not too much of an issue for us right now since we don't plan on deploying the application, but may be an issue in the future, when the application is deployed and can be accessed by multiple users at a time. The second issue is something that we cannot accept since it may cause our application to crash. Although we are not storing any data that should never be leaked, the possibility of shell injection in our application may cause all sorts of problems, and may even cause our application to return wrong data if the attacker can alter the csv file. For these reasons, we chose to use a production ready WSGI, gunicorn.
 
 Other WSGIs were considered however, gunicorn seemed like the superior choice since it was easy to set up with our existing environment, it had very good documentation, and we did not need any of the advanced features other WSGIs may offer at the moment. 
 
