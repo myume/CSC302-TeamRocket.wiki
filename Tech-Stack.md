@@ -56,4 +56,6 @@ Nginx has very good compatibility with docker and docker compose, and seems easy
 
 Another argument for using nginx could be that it provides logging for the application. This would allow for a single source of truth for all logs, which is great for us since our backend and frontend are separated, and thus their logs are as well. However, docker does a pretty good job logging errors in a single place (the terminal) and that is good enough for us now.
 
+There is a work around that we can currently use to address our need for the reverse proxy: we can simply just pass a url instead. This makes the use of nginx not necessary for our use case.
+
 Since there is no compelling reason to use nginx just yet, we will not. Should we need this in the future, we have put ourselves in a spot where the integration process should be seamless and painless (hopefully).
