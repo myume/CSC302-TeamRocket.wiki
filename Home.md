@@ -70,3 +70,19 @@ This script runs all our tests.
 ```bash
 su -c './scripts/test.sh'
 ```
+
+## Using the Application
+Upon running the application, you are met with a page where you can input a Country Name, Start Year, and End Year and click Add Country to add the information for the given country into the graph. You can add multiple countries and leaving Start or End Year blank will just show all data possible for the given country:
+<img width="1275" alt="image" src="https://user-images.githubusercontent.com/71408986/205469265-566c80c0-e76f-4195-986f-a2fa4cb87605.png">
+
+In the legend below the graph, you can click on a country name to display more info about that country, as well as a button to remove the country from the graph if you wish:
+<img width="1259" alt="image" src="https://user-images.githubusercontent.com/71408986/205469326-b698705b-dd77-429f-8183-42f7bf991d12.png">
+
+You can hover your cursor over the graph to view the data in more detail:
+<img width="1262" alt="image" src="https://user-images.githubusercontent.com/71408986/205469360-e77e89f1-f3aa-4202-b1b3-7cd08aa838bd.png">
+
+You can also click and drag over an area of the graph to zoom in:
+<img width="1255" alt="image" src="https://user-images.githubusercontent.com/71408986/205469393-9866f3da-0440-48cc-a6f3-8931bdb5e04f.png">
+This also leaves you with a button to zoom out if you wish:
+<img width="1263" alt="image" src="https://user-images.githubusercontent.com/71408986/205469414-239f7bc8-ba79-4b7c-8012-9242c036442c.png">
+
