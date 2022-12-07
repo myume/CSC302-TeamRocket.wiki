@@ -68,3 +68,5 @@ Cypress was our choice for an end to end testing framework. Why? Well, let's fir
 ## Logging strategies
 
 ## The JavaScript Programming Language
+
+In terms of language React, we were deciding between plain Javascript and Typescript. We noted some very useful features of Typescript such as typecasting/static typing, and defining custom classes which would make the code much more readable. Though the main advantage of Javascript is that everyone already knew it and did not have to learn anything new. If we had more time to learn, the advantages of Typescript would be very appealing, but since we were all overwhelmed with other classes and assignments, we decided to stick with Javascript since it was what we were most comfortable with.
