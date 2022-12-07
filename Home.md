@@ -60,7 +60,7 @@ su -c 'docker compose build'
 This script runs our docker container, i.e. the application.
 
 ```bash
-su -c 'docker compose up'
+su -c './scripts/run.sh'
 ```
 
 ### **Running Tests**
