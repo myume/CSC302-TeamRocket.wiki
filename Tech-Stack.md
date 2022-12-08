@@ -67,6 +67,16 @@ Cypress was our choice for an end to end testing framework. Why? Well, let's fir
 
 ## Logging strategies
 
+In terms of logging strategies, there was some debate over whether or not logs should all be put in a single file, or separated into timestamped files based on run date.
+
+We considered the pros and cons of both options. 
+
+Logging in a single file makes the logs easier to query since everything is in one place. You don't need to jump from file to file. Furthermore, an error that occurs right now, might not be caused by anything from the current run of the program. As a result, it might be better to keep all logs in a single file so that we do not restrict ourselves to looking at the a single run of the program each time.
+
+For logging in multiple files, it makes it easier to find what you are looking for. The log files will be time stamped, which allows us to find the log file for any particular date. Furthermore, it only contains logs for a single run, and thus makes it a lot easier to look through a single file, and find what you are looking for. There is no "garbage" (logs that you don't care about since it's not contributing to the problem). Furthermore, you won't have a single very large file, which may be a problem in the future since it could be slow to query through.
+
+Since logging in a single file did not provide any major benefits over logging in multiple files, we chose to log in multiple files since it would make the job of debugging and looking through logs easier on the developer.
+
 ## The JavaScript Programming Language
 
 In terms of language React, we were deciding between plain Javascript and Typescript. We noted some very useful features of Typescript such as typecasting/static typing, and defining custom classes which would make the code much more readable. Though the main advantage of Javascript is that everyone already knew it and did not have to learn anything new. If we had more time to learn, the advantages of Typescript would be very appealing, but since we were all overwhelmed with other classes and assignments, we decided to stick with Javascript since it was what we were most comfortable with.
